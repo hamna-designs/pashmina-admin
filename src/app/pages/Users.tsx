@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { Search, Eye, Edit, Ban, CheckCircle, XCircle, Plus, Key, LogOut } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import { DateInput } from "../components/ui/date-input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import {
@@ -300,12 +301,12 @@ export function Users() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Users</h1>
           <p className="text-muted-foreground mt-1">Manage user accounts and view client information.</p>
         </div>
-        <Button onClick={() => setIsCreateDialogOpen(true)} className="bg-primary hover:bg-accent text-primary-foreground">
+        <Button onClick={() => setIsCreateDialogOpen(true)} className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto shrink-0">
           <Plus className="mr-2 h-4 w-4" />
           Create User
         </Button>
@@ -313,10 +314,10 @@ export function Users() {
 
       {/* Filters */}
       <div
-        className="rounded-xl border border-border backdrop-blur-xl p-6 bg-card/60"
+        className="rounded-xl border border-border backdrop-blur-xl p-4 sm:p-6 bg-card/60"
       >
-        <div className="flex flex-wrap gap-4">
-          <div className="flex-1 min-w-[200px]">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+          <div className="flex-1 min-w-0 w-full sm:min-w-[200px]">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -330,7 +331,7 @@ export function Users() {
           </div>
 
           <Select value={verifiedFilter} onValueChange={setVerifiedFilter}>
-            <SelectTrigger className="w-[180px] bg-[var(--input-background)] border-border text-foreground">
+            <SelectTrigger className="w-full sm:w-[180px] bg-[var(--input-background)] border-border text-foreground">
               <SelectValue placeholder="Verification" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">
@@ -341,7 +342,7 @@ export function Users() {
           </Select>
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px] bg-[var(--input-background)] border-border text-foreground">
+            <SelectTrigger className="w-full sm:w-[180px] bg-[var(--input-background)] border-border text-foreground">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">
@@ -357,19 +358,19 @@ export function Users() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[900px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">User ID</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Name</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Phone</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Email</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Verified</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Appointments</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Orders</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">User ID</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Name</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Phone</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Email</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Verified</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Appts</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Orders</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -378,20 +379,20 @@ export function Users() {
                   key={user.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-mono text-sm">{user.id}</td>
-                  <td className="px-6 py-4 text-heading font-medium">{user.name}</td>
-                  <td className="px-6 py-4 text-foreground">{user.phone}</td>
-                  <td className="px-6 py-4 text-foreground">{user.email}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-mono text-sm whitespace-nowrap">{user.id}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium whitespace-nowrap">{user.name}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">{user.phone}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base max-w-[160px] sm:max-w-none truncate">{user.email}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     {user.verified ? (
                       <CheckCircle className="h-5 w-5 text-accent" />
                     ) : (
                       <XCircle className="h-5 w-5 text-muted-foreground" />
                     )}
                   </td>
-                  <td className="px-6 py-4 text-foreground">{user.totalAppointments}</td>
-                  <td className="px-6 py-4 text-foreground">{user.totalOrders}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{user.totalAppointments}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{user.totalOrders}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <span
                       className={`inline-flex items-center rounded-full px-3 py-1 ${
                         user.status === "Active"
@@ -402,8 +403,8 @@ export function Users() {
                       {user.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -446,7 +447,7 @@ export function Users() {
 
       {/* User Detail Dialog */}
       <Dialog open={isDetailDialogOpen} onOpenChange={setIsDetailDialogOpen}>
-        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-card border-border">
+        <DialogContent className="max-w-5xl w-[calc(100vw-2rem)] max-h-[90vh] overflow-y-auto bg-card border-border">
           {selectedUser && (
             <>
               <DialogHeader>
@@ -455,8 +456,8 @@ export function Users() {
               </DialogHeader>
 
               {/* Tabs */}
-              <div className="border-b border-border">
-                <div className="flex gap-6 px-1">
+              <div className="border-b border-border overflow-x-auto">
+                <div className="flex gap-4 sm:gap-6 px-1 min-w-max sm:min-w-0">
                   {[
                     { id: "profile", label: "Profile" },
                     { id: "appointments", label: "Appointments" },
@@ -486,7 +487,7 @@ export function Users() {
                     {/* Basic Info */}
                     <div className="p-4 rounded-lg border border-border bg-[var(--input-background)]">
                       <h3 className="text-heading mb-4">Basic Information</h3>
-                      <div className="grid grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                           <p className="text-sm text-muted-foreground mb-1">Name</p>
                           <p className="text-foreground">{selectedUser.name}</p>
@@ -523,7 +524,7 @@ export function Users() {
                     {/* Account Info */}
                     <div className="p-4 rounded-lg border border-border bg-[var(--input-background)]">
                       <h3 className="text-heading mb-4">Account Information</h3>
-                      <div className="grid grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
                           <p className="text-sm text-muted-foreground mb-1">Date Joined</p>
                           <p className="text-foreground">{new Date(selectedUser.dateJoined).toLocaleDateString()}</p>
@@ -774,13 +775,13 @@ export function Users() {
 
       {/* Edit User Dialog */}
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
-        <DialogContent className="max-w-2xl bg-card border-border">
+        <DialogContent className="max-w-2xl w-[calc(100vw-2rem)] bg-card border-border">
           <DialogHeader>
             <DialogTitle className="text-heading">Edit User</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-muted-foreground">Name *</Label>
                 <Input
@@ -800,7 +801,7 @@ export function Users() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label className="text-muted-foreground">Phone *</Label>
                 <Input
@@ -811,8 +812,7 @@ export function Users() {
               </div>
               <div className="space-y-2">
                 <Label className="text-muted-foreground">Date of Birth</Label>
-                <Input
-                  type="date"
+                <DateInput
                   value={editFormData.dateOfBirth || ""}
                   onChange={(e) => setEditFormData({ ...editFormData, dateOfBirth: e.target.value })}
                   className="bg-[var(--input-background)] border-border text-foreground"
@@ -859,13 +859,13 @@ export function Users() {
 
       {/* Create User Dialog */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-        <DialogContent className="max-w-2xl bg-card border-border">
+        <DialogContent className="max-w-2xl w-[calc(100vw-2rem)] bg-card border-border">
           <DialogHeader>
             <DialogTitle>Create User</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Name *</Label>
                 <Input
@@ -885,7 +885,7 @@ export function Users() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Phone *</Label>
                 <Input
@@ -896,8 +896,7 @@ export function Users() {
               </div>
               <div className="space-y-2">
                 <Label>Date of Birth</Label>
-                <Input
-                  type="date"
+                <DateInput
                   value={createFormData.dateOfBirth || ""}
                   onChange={(e) => setCreateFormData({ ...createFormData, dateOfBirth: e.target.value })}
                   className="bg-[var(--input-background)] border-border text-foreground"

@@ -145,18 +145,18 @@ export function PaymentDetail() {
           Back to Payments
         </Button>
 
-        <div className="flex items-start justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
             <h1 className="text-heading mb-2">Payment Details</h1>
             <p className="text-foreground">Payment ID: {payment.id}</p>
           </div>
-          <div className="flex gap-2">
-            <Button onClick={handleDownloadReceipt} variant="outline">
-              <Download className="mr-2 h-4 w-4" />
+          <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+            <Button onClick={handleDownloadReceipt} variant="outline" className="w-full sm:w-auto">
+              <Download className="mr-2 h-4 w-4 shrink-0" />
               Download Receipt
             </Button>
             {payment.status === "Paid" && (
-              <Button onClick={() => setIsRefundDialogOpen(true)} variant="destructive">
+              <Button onClick={() => setIsRefundDialogOpen(true)} variant="destructive" className="w-full sm:w-auto">
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Issue Refund
               </Button>

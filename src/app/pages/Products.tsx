@@ -285,14 +285,14 @@ export function Products() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Products</h1>
           <p className="text-muted-foreground mt-1">Manage your beauty and skincare product inventory.</p>
         </div>
         <Button
           onClick={handleCreateNew}
-          className="bg-primary hover:bg-accent text-primary-foreground"
+          className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
         >
           <Plus className="mr-2 h-4 w-4" />
           Create Product
@@ -371,16 +371,16 @@ export function Products() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[680px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">Name</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Category</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Price</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Stock</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Name</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Category</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Price</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Stock</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -391,10 +391,10 @@ export function Products() {
                     key={product.id}
                     className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                   >
-                    <td className="px-6 py-4 text-heading font-medium">{product.name}</td>
-                    <td className="px-6 py-4 text-foreground">{product.category}</td>
-                    <td className="px-6 py-4 text-foreground">${product.price}</td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base">{product.name}</td>
+                    <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{product.category}</td>
+                    <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">${product.price}</td>
+                    <td className="px-3 sm:px-6 py-3 sm:py-4">
                       <div className="flex items-center gap-2">
                         <span className="text-foreground">{product.stock}</span>
                         <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs ${stockStatus.className}`}>
@@ -402,9 +402,9 @@ export function Products() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="px-3 sm:px-6 py-3 sm:py-4">
                       <span
-                        className={`inline-flex items-center rounded-full px-3 py-1 ${
+                        className={`inline-flex items-center rounded-full px-3 py-1 whitespace-nowrap ${
                           product.status === "Active"
                             ? "bg-primary/20 text-accent"
                             : "bg-muted text-muted-foreground"
@@ -413,8 +413,8 @@ export function Products() {
                         {product.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4">
-                      <div className="flex gap-2">
+                    <td className="px-3 sm:px-6 py-3 sm:py-4">
+                      <div className="flex flex-wrap gap-1 sm:gap-2">
                         <Button
                           variant="ghost"
                           size="sm"
@@ -520,7 +520,7 @@ export function Products() {
 
             {/* Key Ingredients */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <Label>Key Ingredients</Label>
                 <Button
                   type="button"
@@ -648,7 +648,7 @@ export function Products() {
             </div>
 
             {/* Status Toggle */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <Label>Status</Label>
                 <p className="text-sm text-muted-foreground">Make this product visible to clients</p>

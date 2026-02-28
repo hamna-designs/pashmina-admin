@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, Search, Edit, UserPlus, Archive, X, Trash2 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import { DateInput } from "../components/ui/date-input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import {
@@ -328,14 +329,14 @@ export function TreatmentPlans() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Treatment Plans</h1>
           <p className="text-muted-foreground mt-1">Create and manage customized treatment plans for your clients.</p>
         </div>
         <Button
           onClick={handleCreateNew}
-          className="bg-primary hover:bg-accent text-primary-foreground"
+          className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
         >
           <Plus className="mr-2 h-4 w-4" />
           Create Treatment Plan
@@ -401,16 +402,16 @@ export function TreatmentPlans() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[700px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">Plan Name</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Target Concern</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Duration</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Assigned Users</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Plan Name</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Target Concern</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Duration</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Assigned Users</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -419,11 +420,11 @@ export function TreatmentPlans() {
                   key={plan.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-medium">{plan.name}</td>
-                  <td className="px-6 py-4 text-foreground">{plan.targetConcern}</td>
-                  <td className="px-6 py-4 text-foreground">{plan.durationWeeks} weeks</td>
-                  <td className="px-6 py-4 text-foreground">{plan.assignedUsersCount}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base">{plan.name}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{plan.targetConcern}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">{plan.durationWeeks} weeks</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{plan.assignedUsersCount}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <span
                       className={`inline-flex items-center rounded-full px-3 py-1 ${
                         plan.status === "Active"
@@ -434,8 +435,8 @@ export function TreatmentPlans() {
                       {plan.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -533,7 +534,7 @@ export function TreatmentPlans() {
 
             {/* Morning Routine */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <Label>Morning Routine</Label>
                 <Button
                   type="button"
@@ -569,7 +570,7 @@ export function TreatmentPlans() {
 
             {/* Evening Routine */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <Label>Evening Routine</Label>
                 <Button
                   type="button"
@@ -605,7 +606,7 @@ export function TreatmentPlans() {
 
             {/* Weekly Treatments */}
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <Label>Weekly Treatments</Label>
                 <Button
                   type="button"
@@ -682,7 +683,7 @@ export function TreatmentPlans() {
             </div>
 
             {/* Status Toggle */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
                 <Label>Status</Label>
                 <p className="text-sm text-muted-foreground">Make this treatment plan available</p>
@@ -770,9 +771,8 @@ export function TreatmentPlans() {
             {/* Start Date */}
             <div className="space-y-2">
               <Label htmlFor="startDate">Start Date *</Label>
-              <Input
+              <DateInput
                 id="startDate"
-                type="date"
                 value={assignFormData.startDate}
                 onChange={(e) => setAssignFormData({ ...assignFormData, startDate: e.target.value })}
                 className="bg-[var(--input-background)] border-border text-foreground"

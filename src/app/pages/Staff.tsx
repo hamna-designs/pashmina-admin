@@ -391,7 +391,7 @@ export function Staff() {
 
           <Button 
             onClick={handleAddStaff}
-            className="bg-primary hover:bg-accent text-primary-foreground"
+            className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
           >
             <Plus className="mr-2 h-4 w-4" />
             Add Staff Member
@@ -401,19 +401,19 @@ export function Staff() {
 
       {/* Staff Table */}
       <div className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60">
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[900px]">
             <thead className="border-b border-border">
               <tr>
-                <th className="text-left p-4 text-muted-foreground font-medium">Staff ID</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Full Name</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Role / Title</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Email</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Phone</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Services</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Upcoming</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Status</th>
-                <th className="text-left p-4 text-muted-foreground font-medium">Actions</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Staff ID</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Full Name</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Role / Title</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Email</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Phone</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Services</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Upcoming</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="text-left px-3 sm:px-4 py-3 sm:py-4 text-muted-foreground font-medium text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -426,14 +426,14 @@ export function Staff() {
               ) : (
                 filteredStaff.map((member) => (
                   <tr key={member.id} className="border-b border-border/50 hover:bg-primary/5 transition-colors">
-                    <td className="p-4 text-foreground font-mono text-sm">{member.id}</td>
-                    <td className="p-4 text-heading font-medium">{member.fullName}</td>
-                    <td className="p-4 text-foreground">{member.role}</td>
-                    <td className="p-4 text-foreground">{member.email}</td>
-                    <td className="p-4 text-foreground">{member.phone}</td>
-                    <td className="p-4 text-foreground">{member.assignedServicesCount}</td>
-                    <td className="p-4 text-foreground">{member.upcomingAppointmentsCount}</td>
-                    <td className="p-4">
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground font-mono text-sm whitespace-nowrap">{member.id}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base">{member.fullName}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground text-sm sm:text-base">{member.role}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground text-sm sm:text-base max-w-[140px] truncate">{member.email}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">{member.phone}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground text-sm sm:text-base">{member.assignedServicesCount}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4 text-foreground text-sm sm:text-base">{member.upcomingAppointmentsCount}</td>
+                    <td className="px-3 sm:px-4 py-3 sm:py-4">
                       <span
                         className={`inline-flex items-center px-3 py-1 rounded-full text-sm ${
                           member.status === "Active"
@@ -446,8 +446,8 @@ export function Staff() {
                         {member.status}
                       </span>
                     </td>
-                    <td className="p-4">
-                      <div className="flex gap-2">
+                    <td className="px-3 sm:px-4 py-3 sm:py-4">
+                      <div className="flex flex-wrap gap-1 sm:gap-2">
                         <Button
                           variant="ghost"
                           size="sm"

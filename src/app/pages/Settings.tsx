@@ -88,24 +88,24 @@ export function Settings() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Settings</h1>
           <p className="text-muted-foreground mt-1">Configure system visibility and security controls.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-col-reverse sm:flex-row gap-2 sm:gap-3 w-full sm:w-auto shrink-0">
           <Button
             onClick={() => setIsResetDialogOpen(true)}
-            className="bg-muted hover:bg-muted/80 text-heading border border-border"
+            className="bg-muted hover:bg-muted/80 text-heading border border-border w-full sm:w-auto"
           >
-            <RotateCcw className="mr-2 h-4 w-4" />
+            <RotateCcw className="mr-2 h-4 w-4 shrink-0" />
             Reset to Defaults
           </Button>
           <Button
             onClick={handleSaveSettings}
-            className="bg-primary hover:bg-accent text-primary-foreground"
+            className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
           >
-            <Save className="mr-2 h-4 w-4" />
+            <Save className="mr-2 h-4 w-4 shrink-0" />
             Save Settings
           </Button>
         </div>
@@ -121,7 +121,7 @@ export function Settings() {
           <p className="text-muted-foreground text-sm mb-6">Control what appointment information is visible to users.</p>
           
           <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showRejectionReason" className="text-heading cursor-pointer">
                   Show admin rejection reason to user
@@ -137,7 +137,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showCancellationReason" className="text-heading cursor-pointer">
                   Show cancellation reason to user
@@ -153,7 +153,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showInternalStaffNotes" className="text-heading cursor-pointer">
                   Show internal staff notes to user
@@ -169,7 +169,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showDepositRequirement" className="text-heading cursor-pointer">
                   Show deposit requirement details to user
@@ -185,7 +185,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showPaymentMethodDetails" className="text-heading cursor-pointer">
                   Show payment method details to user
@@ -201,7 +201,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showAppointmentTimeline" className="text-heading cursor-pointer">
                   Show appointment status timeline to user
@@ -227,7 +227,7 @@ export function Settings() {
           <p className="text-muted-foreground text-sm mb-6">Control what treatment note information can be shared with users.</p>
           
           <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="allowInternalNotesSharing" className="text-heading cursor-pointer">
                   Allow internal notes to be shared with user
@@ -243,7 +243,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="allowBeforeAfterSharing" className="text-heading cursor-pointer">
                   Allow before/after images to be shared with user
@@ -259,7 +259,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="allowProductListSharing" className="text-heading cursor-pointer">
                   Allow product-used list to be shared with user
@@ -285,7 +285,7 @@ export function Settings() {
           <p className="text-muted-foreground text-sm mb-6">Manage user data visibility and privacy settings.</p>
           
           <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="showStaffNames" className="text-heading cursor-pointer">
                   Show staff names to user
@@ -301,7 +301,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="maskPhoneInExports" className="text-heading cursor-pointer">
                   Mask phone number in exports
@@ -317,7 +317,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="allowUserDownloadReceipts" className="text-heading cursor-pointer">
                   Allow user to download receipts
@@ -343,7 +343,7 @@ export function Settings() {
           <p className="text-muted-foreground text-sm mb-6">Configure security and access control settings.</p>
           
           <div className="space-y-4">
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="requireRejectReason" className="text-heading cursor-pointer">
                   Require admin reason for reject
@@ -362,7 +362,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="requireCancelReason" className="text-heading cursor-pointer">
                   Require admin reason for cancel
@@ -381,7 +381,7 @@ export function Settings() {
               />
             </div>
 
-            <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between p-4 rounded-lg border border-border bg-[var(--input-background)]">
               <div>
                 <Label htmlFor="twoStepVerification" className="text-heading cursor-pointer">
                   Two-step verification for admin login

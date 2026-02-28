@@ -215,7 +215,7 @@ export function UserDetail() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex items-center gap-4">
           <Button
             variant="ghost"
@@ -229,8 +229,8 @@ export function UserDetail() {
       </div>
 
       {/* User Header */}
-      <div className="rounded-xl border border-border backdrop-blur-xl p-6 bg-card/60">
-        <div className="flex items-start justify-between">
+      <div className="rounded-xl border border-border backdrop-blur-xl p-4 sm:p-6 bg-card/60">
+        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
           <div>
             <h1 className="text-heading">{currentUser.name}</h1>
             <p className="text-muted-foreground mt-1">{currentUser.id}</p>
@@ -339,7 +339,7 @@ export function UserDetail() {
 
               {/* Verification Status */}
               <div className="p-4 rounded-lg border border-border bg-[var(--input-background)]">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <div>
                     <h3 className="text-heading mb-1">Email Verification</h3>
                     <p className="text-sm text-muted-foreground">
