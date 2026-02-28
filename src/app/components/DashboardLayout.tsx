@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation, useNavigate } from "react-router";
 import { useState } from "react";
-import { Search, Bell, ChevronDown, LayoutDashboard, Scissors, Clipboard, Package, Calendar, Users, UserCog, CreditCard, FileText, Settings, User, LogOut, KeyRound, CheckCircle } from "lucide-react";
+import { Search, Bell, ChevronDown, LayoutDashboard, Scissors, Clipboard, Package, Calendar, Users, UserCog, CreditCard, FileText, Settings, User, LogOut, KeyRound, CheckCircle, Menu } from "lucide-react";
 import { Input } from "./ui/input";
 import { Button } from "./ui/button";
 import {
@@ -18,6 +18,7 @@ import {
   DialogTitle,
 } from "./ui/dialog";
 import { toast } from "sonner";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 
 const navigationItems = [
   { name: "Overview", path: "/", icon: LayoutDashboard },
@@ -32,9 +33,36 @@ const navigationItems = [
   { name: "Settings", path: "/settings", icon: Settings },
 ];
 
+function NavLinks({ isActive, onLinkClick }: { isActive: (path: string) => boolean; onLinkClick?: () => void }) {
+  return (
+    <>
+      {navigationItems.map((item) => {
+        const Icon = item.icon;
+        const active = isActive(item.path);
+        return (
+          <Link
+            key={item.path}
+            to={item.path}
+            onClick={onLinkClick}
+            className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
+              active
+                ? "bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-medium"
+                : "text-foreground hover:bg-[var(--sidebar-accent)] hover:text-[var(--sidebar-accent-foreground)]"
+            }`}
+          >
+            <Icon className="h-5 w-5 shrink-0" />
+            <span>{item.name}</span>
+          </Link>
+        );
+      })}
+    </>
+  );
+}
+
 export function DashboardLayout() {
   const location = useLocation();
   const navigate = useNavigate();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
   const [notifications, setNotifications] = useState([
     { id: 1, title: "New Appointment Request", message: "Sarah Johnson requested Hydrafacial Treatment", time: "5 min ago", read: false },
@@ -73,57 +101,52 @@ export function DashboardLayout() {
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
-      {/* Sidebar with glassmorphic effect */}
-      <aside className="w-64 border-r border-border backdrop-blur-xl" style={{ backgroundColor: 'var(--sidebar)' }}>
-        <div className="flex h-full flex-col">
-          {/* Logo */}
-          <div className="flex h-16 items-center border-b border-border px-6">
-            <h1 className="text-heading">Pashmina Beauty</h1>
-          </div>
-
-          {/* Navigation */}
-          <nav className="flex-1 space-y-1 overflow-y-auto p-4">
-            {navigationItems.map((item) => {
-              const Icon = item.icon;
-              const active = isActive(item.path);
-              
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  className={`flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors ${
-                    active
-                      ? "bg-[var(--sidebar-accent)] text-[var(--sidebar-accent-foreground)] font-medium"
-                      : "text-foreground hover:bg-[var(--sidebar-accent)] hover:text-[var(--sidebar-accent-foreground)]"
-                  }`}
-                >
-                  <Icon className="h-5 w-5" />
-                  <span>{item.name}</span>
-                </Link>
-              );
-            })}
-          </nav>
+      {/* Desktop Sidebar - hidden on mobile */}
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-border backdrop-blur-xl" style={{ backgroundColor: 'var(--sidebar)' }}>
+        <div className="flex h-16 items-center border-b border-border px-6">
+          <h1 className="text-heading font-medium truncate">Pashmina Beauty</h1>
         </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+          <NavLinks isActive={isActive} />
+        </nav>
       </aside>
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Header with glassmorphic effect */}
-        <header className="flex h-16 items-center justify-between border-b border-border px-6 backdrop-blur-xl bg-card">
-          {/* Search Bar */}
-          <div className="flex flex-1 items-center gap-4">
-            <div className="relative w-96">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="flex flex-1 flex-col overflow-hidden min-w-0">
+        {/* Header */}
+        <header className="flex h-14 sm:h-16 items-center justify-between gap-2 sm:gap-4 border-b border-border px-4 sm:px-6 backdrop-blur-xl bg-card shrink-0">
+          <div className="flex flex-1 items-center gap-2 sm:gap-4 min-w-0">
+            {/* Mobile menu button */}
+            <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="lg:hidden shrink-0 text-foreground hover:text-heading">
+                  <Menu className="h-5 w-5" />
+                  <span className="sr-only">Open menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-72 p-0 border-border bg-[var(--sidebar)]" style={{ backgroundColor: 'var(--sidebar)' }}>
+                <div className="flex h-16 items-center border-b border-border px-6">
+                  <h1 className="text-heading font-medium">Pashmina Beauty</h1>
+                </div>
+                <nav className="space-y-1 overflow-y-auto p-4">
+                  <NavLinks isActive={isActive} onLinkClick={() => setIsMobileMenuOpen(false)} />
+                </nav>
+              </SheetContent>
+            </Sheet>
+
+            {/* Search Bar */}
+            <div className="relative flex-1 max-w-xs sm:max-w-sm md:max-w-md lg:max-w-sm xl:w-96 min-w-0">
+              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground shrink-0" />
               <Input
                 type="search"
                 placeholder="Search..."
-                className="pl-10 bg-[var(--input-background)] border-border text-foreground placeholder:text-muted-foreground"
+                className="pl-10 w-full bg-[var(--input-background)] border-border text-foreground placeholder:text-muted-foreground"
               />
             </div>
           </div>
 
           {/* Right Side - Notifications & Profile */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             {/* Notifications */}
             <Button variant="ghost" size="icon" className="relative text-foreground hover:text-heading" onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}>
               <Bell className="h-5 w-5" />
@@ -134,11 +157,11 @@ export function DashboardLayout() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="flex items-center gap-2 text-foreground hover:text-heading">
-                  <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center">
+                  <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center shrink-0">
                     <span className="text-primary-foreground font-medium">A</span>
                   </div>
-                  <span>Admin</span>
-                  <ChevronDown className="h-4 w-4" />
+                  <span className="hidden sm:inline">Admin</span>
+                  <ChevronDown className="h-4 w-4 hidden sm:block" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56 bg-card border-border">
@@ -165,14 +188,14 @@ export function DashboardLayout() {
         </header>
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-6">
           <Outlet />
         </main>
       </div>
 
       {/* Notifications Dialog */}
       <Dialog open={isNotificationsOpen} onOpenChange={setIsNotificationsOpen}>
-        <DialogContent className="max-w-md bg-card border-border">
+        <DialogContent className="max-w-md w-[calc(100vw-2rem)] sm:w-full bg-card border-border">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <DialogTitle className="text-heading">Notifications</DialogTitle>

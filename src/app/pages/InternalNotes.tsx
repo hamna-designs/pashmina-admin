@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Plus, Search, Eye, Edit, Upload, Image as ImageIcon } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import { DateInput } from "../components/ui/date-input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import {
@@ -319,14 +320,14 @@ export function InternalNotes() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Internal Notes</h1>
           <p className="text-muted-foreground mt-1">Document treatment notes and before/after records for completed services.</p>
         </div>
         <Button
           onClick={handleCreateNew}
-          className="bg-primary hover:bg-accent text-primary-foreground"
+          className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
         >
           <Plus className="mr-2 h-4 w-4" />
           Create Note
@@ -377,28 +378,26 @@ export function InternalNotes() {
             </Select>
           </div>
 
-          <div className="flex gap-4 items-end">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-4 items-stretch sm:items-end">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateFrom" className="text-muted-foreground text-sm mb-2 block">From Date</Label>
-              <Input
+              <DateInput
                 id="dateFrom"
-                type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateTo" className="text-muted-foreground text-sm mb-2 block">To Date</Label>
-              <Input
+              <DateInput
                 id="dateTo"
-                type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-[var(--input-background)]">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border bg-[var(--input-background)] w-full sm:w-auto shrink-0">
               <input
                 type="checkbox"
                 id="hasImages"
@@ -416,17 +415,17 @@ export function InternalNotes() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[720px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">Note ID</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">User</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Service</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Appointment Date</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Has Images</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Note ID</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">User</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Service</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Appointment Date</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Has Images</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -435,15 +434,15 @@ export function InternalNotes() {
                   key={note.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-mono text-sm">{note.id}</td>
-                  <td className="px-6 py-4 text-heading font-medium">{note.userName}</td>
-                  <td className="px-6 py-4 text-foreground">{note.serviceName}</td>
-                  <td className="px-6 py-4 text-foreground">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-mono text-sm whitespace-nowrap">{note.id}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base">{note.userName}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{note.serviceName}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">
                     {new Date(note.appointmentDate).toLocaleDateString()}
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <span
-                      className={`inline-flex items-center rounded-full px-3 py-1 ${
+                      className={`inline-flex items-center rounded-full px-3 py-1 whitespace-nowrap ${
                         note.status === "Final"
                           ? "bg-primary/20 text-accent"
                           : "bg-secondary text-foreground"
@@ -452,15 +451,15 @@ export function InternalNotes() {
                       {note.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     {note.hasImages ? (
                       <ImageIcon className="h-5 w-5 text-accent" />
                     ) : (
                       <span className="text-muted-foreground">—</span>
                     )}
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -619,7 +618,7 @@ export function InternalNotes() {
             {/* Visibility Toggles */}
             <div className="p-4 rounded-lg border border-border bg-[var(--input-background)] space-y-4">
               <h3>Visibility Settings</h3>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <Label>Show note to user</Label>
                   <p className="text-sm text-muted-foreground">User can view treatment notes</p>
@@ -629,7 +628,7 @@ export function InternalNotes() {
                   onCheckedChange={(checked) => setFormData({ ...formData, showToUser: checked })}
                 />
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <Label>Show before/after images to user</Label>
                   <p className="text-sm text-muted-foreground">User can view before/after photos</p>

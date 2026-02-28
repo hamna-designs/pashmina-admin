@@ -224,14 +224,14 @@ export function Services() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Services</h1>
           <p className="text-muted-foreground mt-1">Manage your aesthetic services and treatments.</p>
         </div>
         <Button
           onClick={handleCreateNew}
-          className="bg-primary hover:bg-accent text-primary-foreground"
+          className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
         >
           <Plus className="mr-2 h-4 w-4" />
           Create Service
@@ -264,10 +264,10 @@ export function Services() {
 
       {/* Filters */}
       <div
-        className="rounded-xl border border-border backdrop-blur-xl p-6 bg-card/60"
+        className="rounded-xl border border-border backdrop-blur-xl p-4 sm:p-6 bg-card/60"
       >
-        <div className="flex flex-wrap gap-4">
-          <div className="flex-1 min-w-[200px]">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4">
+          <div className="flex-1 min-w-0 w-full sm:min-w-[200px]">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -281,7 +281,7 @@ export function Services() {
           </div>
           
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-[180px] bg-[var(--input-background)] border-border text-foreground">
+            <SelectTrigger className="w-full sm:w-[180px] bg-[var(--input-background)] border-border text-foreground">
               <SelectValue placeholder="Category" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">
@@ -293,7 +293,7 @@ export function Services() {
           </Select>
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px] bg-[var(--input-background)] border-border text-foreground">
+            <SelectTrigger className="w-full sm:w-[180px] bg-[var(--input-background)] border-border text-foreground">
               <SelectValue placeholder="Status" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">
@@ -309,16 +309,16 @@ export function Services() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[640px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">Service Name</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Category</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Duration</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Price</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Service Name</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Category</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Duration</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Price</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -327,11 +327,11 @@ export function Services() {
                   key={service.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-medium">{service.name}</td>
-                  <td className="px-6 py-4 text-foreground">{service.category}</td>
-                  <td className="px-6 py-4 text-foreground">{service.duration} min</td>
-                  <td className="px-6 py-4 text-foreground">${service.price}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base">{service.name}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{service.category}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{service.duration} min</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">${service.price}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <span
                       className={`inline-flex items-center rounded-full px-3 py-1 ${
                         service.status === "Active"
@@ -342,8 +342,8 @@ export function Services() {
                       {service.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -391,7 +391,7 @@ export function Services() {
 
       {/* Create/Edit Dialog */}
       <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-card border-border">
+        <DialogContent className="max-w-3xl w-[calc(100vw-2rem)] max-h-[90vh] overflow-y-auto bg-card border-border">
           <DialogHeader>
             <DialogTitle>
               {editingService ? "Edit Service" : "Create New Service"}
@@ -430,7 +430,7 @@ export function Services() {
             </div>
 
             {/* Duration and Price */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="duration">Duration (minutes) *</Label>
                 <Input

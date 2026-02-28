@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { Plus, Search, Eye, Check, X, Calendar, Ban, CheckCircle, MessageSquare, DollarSign, FileText } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import { DateInput } from "../components/ui/date-input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import {
@@ -409,14 +410,14 @@ export function Appointments() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Appointments</h1>
           <p className="text-muted-foreground mt-1">Manage client appointments and scheduling.</p>
         </div>
         <Button
           onClick={handleCreateNew}
-          className="bg-primary hover:bg-accent text-primary-foreground"
+          className="bg-primary hover:bg-accent text-primary-foreground w-full sm:w-auto"
         >
           <Plus className="mr-2 h-4 w-4" />
           Create Appointment
@@ -483,25 +484,23 @@ export function Appointments() {
             </Select>
           </div>
 
-          <div className="flex gap-4">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateFrom" className="text-sm mb-2 block">From Date</Label>
-              <Input
+              <DateInput
                 id="dateFrom"
-                type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateTo" className="text-sm mb-2 block">To Date</Label>
-              <Input
+              <DateInput
                 id="dateTo"
-                type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
           </div>
@@ -512,17 +511,17 @@ export function Appointments() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[800px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">ID</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">User</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Service</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Date & Time</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Payment</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">ID</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">User</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Service</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Date & Time</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Payment</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -531,32 +530,32 @@ export function Appointments() {
                   key={apt.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-mono text-sm">{apt.id}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-mono text-sm whitespace-nowrap">{apt.id}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <div>
                       <p className="text-heading">{apt.userName}</p>
                       <p className="text-sm text-muted-foreground">{apt.userPhone}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-foreground">{apt.serviceName}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base">{apt.serviceName}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <div>
                       <p className="text-heading">{new Date(apt.date).toLocaleDateString()}</p>
                       <p className="text-sm text-muted-foreground">{apt.time}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
-                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm ${getStatusColor(apt.status)}`}>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm whitespace-nowrap ${getStatusColor(apt.status)}`}>
                       {apt.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm ${getPaymentColor(apt.paymentStatus)}`}>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm whitespace-nowrap ${getPaymentColor(apt.paymentStatus)}`}>
                       {apt.paymentStatus}
                     </span>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-2">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="flex flex-wrap gap-1 sm:gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -643,8 +642,7 @@ export function Appointments() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Date *</Label>
-                <Input
-                  type="date"
+                <DateInput
                   value={createFormData.date}
                   onChange={(e) => setCreateFormData({ ...createFormData, date: e.target.value })}
                   className="bg-[var(--input-background)] border-border text-foreground"
@@ -700,7 +698,7 @@ export function Appointments() {
 
             {/* Deposit */}
             <div className="space-y-4 p-4 rounded-lg border border-border bg-[var(--input-background)]">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                   <Label>Require Deposit</Label>
                   <p className="text-sm text-muted-foreground">Request payment before appointment</p>
@@ -1017,8 +1015,7 @@ export function Appointments() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>New Date *</Label>
-                <Input
-                  type="date"
+                <DateInput
                   value={rescheduleFormData.date}
                   onChange={(e) => setRescheduleFormData({ ...rescheduleFormData, date: e.target.value })}
                   className="bg-[var(--input-background)] border-border text-foreground"

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { Search, Eye, DollarSign, RefreshCw } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
+import { DateInput } from "../components/ui/date-input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
 import {
@@ -302,7 +303,7 @@ export function Payments() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1>Payments</h1>
           <p className="text-muted-foreground mt-1">View and manage payment transactions.</p>
@@ -368,25 +369,23 @@ export function Payments() {
             </Select>
           </div>
 
-          <div className="flex gap-4">
-            <div className="flex-1">
+          <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateFrom" className="text-muted-foreground text-sm mb-2 block">From Date</Label>
-              <Input
+              <DateInput
                 id="dateFrom"
-                type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0 w-full sm:min-w-[140px]">
               <Label htmlFor="dateTo" className="text-muted-foreground text-sm mb-2 block">To Date</Label>
-              <Input
+              <DateInput
                 id="dateTo"
-                type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="bg-[var(--input-background)] border-border text-foreground"
+                className="w-full min-w-0 bg-[var(--input-background)] border-border text-foreground"
               />
             </div>
           </div>
@@ -397,19 +396,19 @@ export function Payments() {
       <div
         className="rounded-xl border border-border backdrop-blur-xl overflow-hidden bg-card/60"
       >
-        <div className="overflow-x-auto">
-          <table className="w-full">
+        <div className="overflow-x-auto overflow-y-visible">
+          <table className="w-full min-w-[900px]">
             <thead>
               <tr className="border-b border-border">
-                <th className="px-6 py-4 text-left text-muted-foreground">Payment ID</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">User</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Related To</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Amount</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Type</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Status</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Method</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Date</th>
-                <th className="px-6 py-4 text-left text-muted-foreground">Actions</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Payment ID</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">User</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Related To</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Amount</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Type</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Status</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Method</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Date</th>
+                <th className="px-3 sm:px-6 py-3 sm:py-4 text-left text-muted-foreground text-sm sm:text-base whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -418,21 +417,21 @@ export function Payments() {
                   key={payment.id}
                   className="border-b border-border/50 hover:bg-primary/5 transition-colors"
                 >
-                  <td className="px-6 py-4 text-heading font-mono text-sm">{payment.id}</td>
-                  <td className="px-6 py-4">
-                    <div>
-                      <p className="text-heading font-medium">{payment.userName}</p>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-mono text-sm whitespace-nowrap">{payment.id}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="min-w-[100px]">
+                      <p className="text-heading font-medium text-sm sm:text-base">{payment.userName}</p>
                       <p className="text-sm text-muted-foreground">{payment.userEmail}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4">
-                    <div>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
+                    <div className="min-w-[80px]">
                       <p className="text-heading text-sm">{payment.relatedType} {payment.relatedId}</p>
                       <p className="text-sm text-muted-foreground">{payment.relatedDescription}</p>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-heading font-medium">${payment.amount}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-heading font-medium text-sm sm:text-base whitespace-nowrap">${payment.amount}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <span className={`inline-flex items-center rounded-full px-3 py-1 text-sm ${getTypeBadgeClass(payment.type)}`}>
                       {payment.type}
                     </span>
@@ -442,9 +441,9 @@ export function Payments() {
                       {payment.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-foreground">{payment.method}</td>
-                  <td className="px-6 py-4 text-foreground">{new Date(payment.date).toLocaleDateString()}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">{payment.method}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-foreground text-sm sm:text-base whitespace-nowrap">{new Date(payment.date).toLocaleDateString()}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <Button
                       variant="ghost"
                       size="sm"
